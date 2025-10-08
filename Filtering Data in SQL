@@ -1,0 +1,46 @@
+Filter must meet the following conditions;
+- Film title contains the word Uptown in any position
+- Film length is more than 120 minutes and rental rate is more than 2.99
+- Rental duration is between 3 and 7 days (where 3 and 7 aren’t inclusive)
+- Film replacement cost is less than 14.99
+
+SELECT * FROM film
+WHERE title LIKE '%Uptown%';
+
+SELECT length, rental_rate 
+FROM film
+WHERE length>120
+AND rental_rate>2.99;
+
+SELECT rental_duration, title
+FROM film
+WHERE rental_duration
+BETWEEN 4 AND 6;
+
+SELECT replacement_cost, title
+FROM film
+WHERE replacement_cost < 14.99;
+
+SELECT title, rating
+FROM film
+WHERE rating='PG'
+OR rating='G';
+
+SELECT
+COUNT(film_id) AS count_of_movie,
+AVG(rental_rate) AS average_movie_rental_rate,
+MAX(rental_duration) AS maximum_movie_rental_duration,
+MIN(rental_duration) AS minimum_movie_rental_duration
+FROM film
+WHERE rating='PG'
+OR rating='G';
+
+SELECT (rating) AS movie_rating
+COUNT(film_id) AS count_of_movie,
+AVG(rental_rate) AS average_movie_rental_rate,
+MAX(rental_duration) AS maximum_movie_rental_duration,
+MIN(rental_duration) AS minimum_movie_rental_duration
+FROM film
+WHERE rating='PG'
+OR rating='G'
+GROUP BY rating;
