@@ -22,3 +22,5 @@ The dataset contains detailed records of Rockbuster’s film inventory, customer
 - PostgreSQL
 - pgAdmin4
 - Tableau Public
+### Tableau Public Project Visualisation
+(https://public.tableau.com/app/profile/annika.neumann/viz/3_10Rockbuster_17532044910910/GenreRevenue)
