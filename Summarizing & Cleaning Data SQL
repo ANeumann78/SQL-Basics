@@ -1,0 +1,79 @@
+Summarize data: Use SQL to calculate descriptive statistics for both the film table and the customer table
+
+SELECT customer_id, first_name, last_name, email, address_id
+FROM customer
+GROUP BY customer_id, first_name, last_name, email, address_id
+HAVING COUNT (*)>1;
+SELECT film_id, title, description, language_id, length, special_features, film_imdb
+FROM film 
+GROUP BY film_id, title, description, language_id, length, special_features, film_imdb
+HAVING COUNT (*)>1;
+
+SELECT DISTINCT title,
+                film_id,
+                release_year,
+                language_id,
+                rental_duration
+FROM film
+GROUP BY title, 
+         film_id,
+		 release_year,
+		 language_id,
+		 rental_duration;
+
+SELECT MIN(rental_rate) As min_rent,
+MAX (rental_rate) AS max_rent,
+AVG (rental rate) AS avg_rent,
+COUNT(rental_rate) As count_rent_values,
+COUNT() AS count_rows
+ FROM film;
+
+
+
+SELECT MIN (rental_duration) As min_duration,
+MAX (rental_duration) As max_duration,
+AVG (rental_duration) AS avg_duration,
+COUNT (rental_duration) As count_duration,
+COUNT (*) AS count_rows
+FROM film;
+
+SELECT MIN (length) As min_length,
+MAX (length) As max_length,
+AVG （length)、 AS avg_ length,
+COUNT (length) As count_length,
+COUNT (*) AS count_rows
+FROM film;
+
+
+SELECT MIN (replacement_cost) As min_replac,
+MAX (replacement_cost) As max_replac,
+AVG (replacement_cost) As avg_replac,
+COUNT (replacement_cost) AS count_replac、
+COUNT (*) AS count_rows
+FROM film;
+
+SELECT MIN (release_year) As min_year,
+MAX (release_year) As max_year,
+AvG (release_year) as avg_year,
+COUNT (release_year) AS
+COUNT () As count_rows count_year,
+FROM film;
+
+SELECT MIN (release_year) AS min_year, 
+       MAX (release_year) AS max_year, 
+       AVG (release_year) AS avg_year,
+       COUNT (release_year) AS count_year,
+       COUNT (*) AS count_rows
+FROM film;
+
+SELECT MODE() WITHIN GROUP (ORDER BY rating)
+AS modal_value
+FROM film; SELECT MODE () WITHIN GROUP (ORDER BY title)
+AS modal_value FROM film;
+
+SELECT MODE( WITHIN GROUP (ORDER BY special_features)
+AS modal_value FROM film;
+
+SELECT MODE() WITHIN GROUP (ORDER BY last_name) AS modal_value FROM customer; 
+
+
